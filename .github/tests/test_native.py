@@ -439,7 +439,7 @@ class ConfigurationTests(unittest.TestCase):
         self.assertIn(
             "path: ${{ env.BASE_DIR }}/Plugins/${{ env.PRODUCT_NAME }}.bundle/"
             "Contents/Windows64/${{ env.PRODUCT_NAME }}.4DX", workflow)
-        self.assertIn("path: winbuild", workflow)
+        self.assertIn("mkdir -p winbuild", workflow)
 
     def test_committed_resources_are_not_all_xcode_copy_resources(self):
         project = (ROOT / "Potrace.xcodeproj/project.pbxproj").read_text()

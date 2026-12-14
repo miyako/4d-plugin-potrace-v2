@@ -913,14 +913,14 @@ class WiringTests(unittest.TestCase):
         self.assertEqual(workflow.count("uses: actions/checkout@v4"), 3)
         self.assertEqual(workflow.count("ref: ${{ github.sha }}"), 3)
         self.assertIn("group: source-release-publication\n  cancel-in-progress: false", workflow)
-        self.assertIn("needs: [version, build-windows]", workflow)
+        self.assertIn("needs: [version, build-windows, sign-windows, verify-signed-windows]", workflow)
         self.assertIn("needs: version", workflow)
         self.assertEqual(workflow.count("GH_TOKEN: ${{ github.token }}"), 2)
         self.assertNotIn("REF_TYPE", workflow)
         gates = [
             'preflight --sha "$SELECTED_SHA"',
             "./.github/scripts/native-windows.ps1 -Action build",
-            "upload windows binaries", "download windows binaries",
+            "upload unsigned windows binary", "download signed windows binary",
             "import Developer ID certificate", "store notarytool credentials",
             "python3 .github/scripts/native.py mac-build",
             "python3 .github/scripts/native.py verify",
@@ -936,7 +936,7 @@ class WiringTests(unittest.TestCase):
                          "APPLE_DEVELOPER_ID_CERTIFICATE", "APPLE_DEVELOPER_ID_CERTIFICATE_PASSWORD",
                          "KEYCHAIN_PASSWORD", "NOTARYTOOL_APPLE_ID", "NOTARYTOOL_TEAM_ID",
                          "NOTARYTOOL_PASSWORD", "if-no-files-found: error",
-                         "windows-binaries", "runs-on: windows-latest", "runs-on: macos-latest"):
+                         "stage verified signed windows binary", "runs-on: windows-latest", "runs-on: macos-latest"):
             self.assertIn(required, workflow)
         windows = (ROOT / ".github/scripts/native-windows.ps1").read_text()
         for required in ("msbuild 'Potrace.sln'", "/p:Configuration=Release", "/p:Platform=x64",
