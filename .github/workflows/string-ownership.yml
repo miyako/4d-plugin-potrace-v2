@@ -9,7 +9,7 @@ on:
       - '.github/tests/test_string_ownership.py'
       - '.github/workflows/string-ownership.yml'
   push:
-    branches: [master]
+    branches: [main]
     paths:
       - 'support/4DPlugin-JSON.*'
       - '4D Plugin API/**'
